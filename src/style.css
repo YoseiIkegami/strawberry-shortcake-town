@@ -1,0 +1,62 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #060610;
+  color: #9090d8;
+  font-family: 'Courier New', Consolas, monospace;
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+}
+
+.hud {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 10px 14px;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-shadow: 0 0 12px rgba(100, 100, 200, 0.35);
+}
+
+.hud-title {
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: lowercase;
+  color: #6a6acc;
+}
+
+.hud-hint,
+.hud-glb {
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  color: #454580;
+  max-width: 720px;
+  line-height: 1.45;
+}
+
+.canvas-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
