@@ -10,7 +10,7 @@ function load(path: string, repeat: readonly [number, number] = [1, 1]): THREE.T
   return tex
 }
 
-const BASE = '/textures/'
+const BASE = `${import.meta.env.BASE_URL}textures/`
 
 export const TEX = {
   wall: {

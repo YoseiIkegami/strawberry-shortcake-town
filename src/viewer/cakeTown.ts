@@ -87,8 +87,13 @@ function makeShadowedMesh<TGeo extends THREE.BufferGeometry, TMat extends THREE.
 
 const tl = new THREE.TextureLoader()
 
+function resolveAssetPath(path: string): string {
+  const rel = path.startsWith('/') ? path.slice(1) : path
+  return `${import.meta.env.BASE_URL}${rel}`
+}
+
 function cakeTex(path: string, repeatX = 1, repeatY = 1): THREE.Texture {
-  const t = tl.load(path)
+  const t = tl.load(resolveAssetPath(path))
   t.wrapS = t.wrapT = THREE.RepeatWrapping
   t.repeat.set(repeatX, repeatY)
   t.colorSpace = THREE.SRGBColorSpace
